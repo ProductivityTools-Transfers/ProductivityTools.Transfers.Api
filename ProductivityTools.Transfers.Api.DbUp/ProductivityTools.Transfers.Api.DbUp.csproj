@@ -21,10 +21,12 @@
     <None Remove="Scripts\00012.TransferHistoryPK.sql" />
     <None Remove="Scripts\00013.TargetTag.sql" />
     <None Remove="Scripts\00014.TransferHistoryTargetTag.sql" />
+    <None Remove="Scripts\00015.TransferHistoryAccountTypes.sql" />
   </ItemGroup>
 
   <ItemGroup>
     <EmbeddedResource Include="Scripts\00001.Dabase.sql" />
+    <EmbeddedResource Include="Scripts\00015.TransferHistoryAccountTypes.sql" />
     <EmbeddedResource Include="Scripts\00014.TransferHistoryTargetTag.sql" />
     <EmbeddedResource Include="Scripts\00013.TargetTag.sql" />
     <EmbeddedResource Include="Scripts\00009.TransferHistorySnapshot.sql" />

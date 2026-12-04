@@ -15,5 +15,7 @@ namespace ProductivityTools.Transfers.Database.Objects
         public decimal? Value { get; set; }
         public string? ValueComment { get; set; }
         public string? TargetTag { get; set; }
+        public string? SourceType { get; set; }
+        public string? TargetType { get; set; }
     }
 }

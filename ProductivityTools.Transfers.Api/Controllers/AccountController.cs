@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using ProductivityTools.Transfers.Database;
 using ProductivityTools.Transfers.Database.Objects;
 using ProductivityTools.Transfers.WebApi.Requests;
@@ -51,6 +52,15 @@ namespace ProductivityTools.Transfers.WebApi.Controllers
                 this.TransfersContext.Accounts.Update(account);
             }
             this.TransfersContext.SaveChanges();
+
+            if (!string.IsNullOrWhiteSpace(account.Name))
+            {
+                this.TransfersContext.Database.ExecuteSqlInterpolated(
+                    $"UPDATE [dbo].[TransferHistory] SET SourceType = {account.Type} WHERE Source = {account.Name}");
+                this.TransfersContext.Database.ExecuteSqlInterpolated(
+                    $"UPDATE [dbo].[TransferHistory] SET TargetType = {account.Type} WHERE Target = {account.Name}");
+            }
+
             return Ok();
         }
     }
