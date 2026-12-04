@@ -101,21 +101,27 @@ jobs:
         shell: cmd
         run: |
           %windir%\system32\inetsrv\appcmd stop site /site.name:PTTransfers
+        continue-on-error: true
+
+      - name: Stop IIS App Pool
+        shell: cmd
+        run: |
+          %windir%\system32\inetsrv\appcmd stop apppool /apppool.name:PTTransfers
+        continue-on-error: true
 
       - name: Delete PTTransfers IIS directory
         shell: powershell
         run: |
-          if ( Test-Path "C:\Bin\IIS\PTTransfers")
-          {
-              while($true) {
-                  if ( (Remove-Item "C:\Bin\IIS\PTTransfers" -Recurse *>&1) -ne $null)
-                  {  
-                      write-output "removing failed we should wait"
+          if (Test-Path "C:\Bin\IIS\PTTransfers") {
+              while ($true) {
+                  try {
+                      Remove-Item "C:\Bin\IIS\PTTransfers" -Recurse -Force -ErrorAction Stop
+                      break
                   }
-                  else 
-                  {
-                      break 
-                  } 
+                  catch {
+                      Write-Output "Removing failed, waiting to retry..."
+                      Start-Sleep -Seconds 1
+                  }
               }
           }
 
@@ -124,6 +130,11 @@ jobs:
         run: |
           New-Item -ItemType Directory -Force -Path "C:\Bin\IIS\PTTransfers"
           Copy-Item -Path "ProductivityTools.Transfers.Api\bin\Release\net9.0\publish\*" -Destination "C:\Bin\IIS\PTTransfers\" -Recurse -Force
+
+      - name: Start IIS App Pool
+        shell: cmd
+        run: |
+          %windir%\system32\inetsrv\appcmd start apppool /apppool.name:PTTransfers
 
       - name: Start website on IIS
         shell: cmd
