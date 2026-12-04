@@ -61,7 +61,7 @@ jobs:
       - name: Run database migration files
         shell: cmd
         run: |
-          C:\Bin\DbMigration\Transfers.Api\ProductivityTools.Transfers.Api.DbUp.exe
+          C:\Bin\DbMigration\Transfers.Api\ProductivityTools.Transfers.Api.DbUp.exe "Server=.\sql2022;Database=PTTransfers;Integrated Security=True;TrustServerCertificate=True"
 
       - name: Create page on the IIS
         shell: powershell

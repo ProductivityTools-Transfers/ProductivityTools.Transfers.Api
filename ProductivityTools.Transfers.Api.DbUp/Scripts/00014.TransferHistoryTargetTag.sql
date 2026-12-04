@@ -1,4 +1,7 @@
-ALTER TABLE [dbo].[TransferHistory] ADD TargetTag VARCHAR(300)
+IF COL_LENGTH('dbo.TransferHistory', 'TargetTag') IS NULL
+BEGIN
+    ALTER TABLE [dbo].[TransferHistory] ADD TargetTag VARCHAR(300)
+END
 GO
 
 UPDATE th
@@ -10,7 +13,7 @@ INNER JOIN [dbo].[Transfer] tr ON tr.SourceId = s.AccountId AND tr.TargetId = t.
 WHERE th.TargetTag IS NULL AND tr.TargetTag IS NOT NULL
 GO
 
-ALTER VIEW [dbo].[TransferHistorySnapshot]
+CREATE OR ALTER VIEW [dbo].[TransferHistorySnapshot]
 AS
 SELECT Convert(date, getdate()) as Date
       ,s.Name as Source
@@ -23,7 +26,7 @@ SELECT Convert(date, getdate()) as Date
   join dbo.Account t on t.AccountId=tr.TargetId
 GO
 
-ALTER PROCEDURE [dbo].[TodayTransferHistory]
+CREATE OR ALTER PROCEDURE [dbo].[TodayTransferHistory]
 AS
 DECLARE @Today DATE
 SELECT top 1 @Today=[Date] FROM [dbo].[TransferHistorySnapshot]
