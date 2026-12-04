@@ -33,8 +33,10 @@ namespace ProductivityTools.Transfers.Api.Controllers
 
         public IEnumerable<TransferHistory> List(x ob)
         {
-            //var lastElement = this.TransfersContext.TransfersHistory.OrderBy(x => x.Date).Single();
-            var list = this.TransfersContext.TransfersHistory.ToList();
+            var list = this.TransfersContext.TransfersHistory
+                .OrderBy(item => item.Date)
+                .ThenBy(item => item.TransferHistoryId)
+                .ToList();
             return list;
         }
 
